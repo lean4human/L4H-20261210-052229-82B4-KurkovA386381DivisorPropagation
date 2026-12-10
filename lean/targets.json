@@ -24,6 +24,30 @@
           "value": "一旦 $d\\mid a(k)$，等差数列 $k,k+d,k+2d,\\ldots$ 上对应的项都能被 $d$ 整除。原文给出的特例以 $a(k)$ 为公差。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero row yields a(0) = 1. At k = 0 the only positive divisor is 1. At m = 0 the shifted index is k. The interior recursion begins at row 2 and column 2.",
+        "correspondence": {
+          "conclusion": "The general conjunct asserts divisibility by the same integer at index k + m times d. The particular conjunct asserts that the starting term divides the term at k + m times the starting term.",
+          "correspondence": "For the interior update write the mathematical indices as N = n + 1 and J = k + 2. The Lean coefficient and reflected column then agree with N minus 2 and N minus J. Addition commutes in the shifted indices.",
+          "definitions": "The target defines the A386363 natural-number triangle by the zero row, the first two columns, and the weighted reflected update. Its diagonal is A386381.",
+          "hypotheses": "The initial index and step count are arbitrary naturals. The general conjunct assumes a positive integer divisor of the starting term. The particular conjunct applies to every pair of natural indices.",
+          "reviewer": "site-review-17RGWtbQr_i7vnpe-TEzXbbGNsKJAQRTUtVSX-Muyzg",
+          "scope": "The two conjuncts account for the complete Conjecture 1 paragraph. The separate Euler zig-zag conjecture, the A060818 conjecture, and the valuation cross-reference have their own source coordinates.",
+          "source_statement": "OEIS A386381 revision 41, FORMULA Conjecture 1, gives the general divisor implication and explicitly states the instance with the divisor equal to the initial term."
+        },
+        "dependencies": "Mathlib provides the natural and integer operations. The target defines both sequences directly. The separately distributed, pinned TrureTuring result proves the complete conjunction.",
+        "domains": "The row and column are natural numbers with the column at most the row on every source dependency. The sequence is natural-valued, and its values are cast to integers for general divisibility.",
+        "evidence": {
+          "audit_sha256": "c13a85a2bc74ad36b86afcf04061144dc55cfb2474b172b4178ec553e7b22e0d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "19094523eb1896d6f2d00192c2382cabad5187eb974a43b197d32a942968d14f"
+        },
+        "nonvacuity": "Divisor 1 satisfies the premise for every index. The recorded a(3) = 2 also gives the nontrivial instance k = 3, d = 2, m = 1, whose shifted term is a(5) = 56.",
+        "preparer": "site-publication-256d153e19b532d985800e657a877fa3bc47b057",
+        "reviewer": "site-review-17RGWtbQr_i7vnpe-TEzXbbGNsKJAQRTUtVSX-Muyzg",
+        "source_sha256": "6a204a4a6ffbe9314d802cec28648ec5089258d69bfcd8c3171e09b9bc3bf759",
+        "target_digest": "d1e805e6f06b7d5621ad20c3d52045d26ea18736e67ecdfe9df19e658ce499fa"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "256d153e19b532d985800e657a877fa3bc47b057",
         "sha256": "6a204a4a6ffbe9314d802cec28648ec5089258d69bfcd8c3171e09b9bc3bf759"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d1e805e6f06b7d5621ad20c3d52045d26ea18736e67ecdfe9df19e658ce499fa"
     }
   }
