@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The auxiliary zeros returned for positive columns of row zero sit outside the source triangle and outside the recursion on valid positions.",
+      "clause": "zero-row",
+      "conclusion": "The zero-zero triangle entry is one, so the zero-index diagonal term is also one.",
+      "definitions": "The singleton Python seed row and its first emitted term give the value one at row zero and column zero.",
+      "dependencies": "The zero row is specified by the Maple seed and the Python singleton row. The Lean equation is a direct base case.",
+      "hypotheses": "At row zero the source bound forces the column to be zero. The Lean equality test selects the corresponding branch.",
+      "nonvacuity": "The source data starts at index zero, and its initial listed term equals one as computed by the defining branch.",
+      "quantifiers": "The triangle is indexed by two natural numbers. The source range permits only column zero in row zero.",
+      "scope_and_credit": "This is the base of the A386363 triangle used by OEIS A386381, with the Python listing credited to Peter Luschny.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row one already has a zero in column zero. The separate row-zero branch retains the initial one.",
+      "clause": "column-zero",
+      "conclusion": "The left boundary of every positive row equals zero in both the source recurrence and the target.",
+      "definitions": "The leading zero in the Python row and the positive-row Maple power specialize to the Lean zero-column equation.",
+      "dependencies": "This branch uses only the natural-number constant zero. The source row initializer directly supplies it.",
+      "hypotheses": "The successor row pattern enforces that the row index is at least one, with the column fixed at zero.",
+      "nonvacuity": "For instance the first positive row reaches this branch at row one and column zero.",
+      "quantifiers": "Every positive row is uniquely a natural successor. Column zero is in range for each such row.",
+      "scope_and_credit": "The equation belongs to the triangle definition in the OEIS source listings used for Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In row one the predecessor is row zero, so the right-hand side is exactly the seed entry one.",
+      "clause": "column-one",
+      "conclusion": "Column one of the current row equals the diagonal entry of the previous row, as in Maple and Python.",
+      "definitions": "The previous row's final entry is its diagonal, matching the repeated predecessor index on the Lean right-hand side.",
+      "dependencies": "This equation calls the same triangle on a strictly smaller row at its valid diagonal column.",
+      "hypotheses": "A positive row is needed to refer to a preceding row. The successor pattern supplies this predecessor.",
+      "nonvacuity": "The Python construction initializes column one in every positive row, including the first.",
+      "quantifiers": "For every positive row the second column exists and is indexed by the natural number one.",
+      "scope_and_credit": "The equation expresses the boundary of A386363 used for Kurkov's A386381 diagonal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the multiplier is zero. At J = N the reflected column is zero, which is a valid preceding-row boundary.",
+      "clause": "interior-update",
+      "conclusion": "The current entry adds the preceding entry in the same row to N minus two times the reflected entry in the previous row.",
+      "definitions": "The same-row column k + 1 is J minus one. The multiplier n minus one is N minus two. The reflected previous-row column n minus (k + 1) is N minus J.",
+      "dependencies": "The recursion uses a smaller column in the current row and a smaller row for the reflection. Both positions stay within the source triangle.",
+      "hypotheses": "Since two is at most J and J is at most N, both natural subtractions represent nonnegative integer differences on the source domain.",
+      "nonvacuity": "The first interior cell occurs at row two and column two. All later rows contain valid interior cells as well.",
+      "quantifiers": "The source update ranges over columns J from two through row N. The target uses N = n + 1 and J = k + 2 on that range.",
+      "scope_and_credit": "The update follows the reflected and weighted recurrence in the Maple and Python listings for the A386381 source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first diagonal entry is the row-zero seed one, in agreement with the source offset and first term.",
+      "clause": "diagonal",
+      "conclusion": "The target sequence is exactly the natural-valued main diagonal specified for OEIS A386381.",
+      "definitions": "Taking the final entry in the row with index n agrees with both the OEIS main-diagonal description and the repeated index in Lean.",
+      "dependencies": "The diagonal uses the target's own four triangle equations and the source's identification of A386381 with the A386363 diagonal.",
+      "hypotheses": "The row and column coincide on the diagonal, so every evaluated triangle position lies within the source range.",
+      "nonvacuity": "Every constructed row supplies a last entry, so the definition gives a sequence term at each legal index.",
+      "quantifiers": "The sequence has one natural value for every natural index beginning at zero.",
+      "scope_and_credit": "The sequence identification comes from the FORMULA field of Mikhail Kurkov's OEIS A386381 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero steps preserve the index. At k = 0 a positive divisor of one equals one. The divisor one is admitted at every index.",
+      "clause": "all-positive-divisors",
+      "conclusion": "The same d divides the term at k plus m times d. Commutativity of addition identifies this index with the source ordering m times d plus k.",
+      "definitions": "The sequence values are cast to integers on both sides of the implication. The positive divisor is converted to a natural only for the shifted index.",
+      "dependencies": "The first conjunct uses the defined diagonal and ordinary divisibility of integers. Positivity makes the index conversion exact.",
+      "hypotheses": "Positivity describes the source divisor convention. Divisibility at k is exactly the premise and places no primality restriction on d.",
+      "nonvacuity": "The recorded a(3) = 2 supplies a satisfied premise with divisor two. Divisor one supplies one at every starting index.",
+      "quantifiers": "The first conjunct is universal in the natural starting index and step count and in the integer divisor subject to positivity.",
+      "scope_and_credit": "This is the first sentence of OEIS Conjecture 1. The corresponding first conjunct of the pinned TrureTuring result proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the divisor is one. With m = 0 the assertion is reflexive divisibility at every k.",
+      "clause": "starting-term-divisor",
+      "conclusion": "The starting term divides the diagonal term at k plus m times the starting term, with the same direction as the source.",
+      "definitions": "The divisor and the step size are both the diagonal value at k, expressed directly as a natural number in Lean.",
+      "dependencies": "The pinned result explicitly proves this conjunct and uses its positivity lemma when applying general propagation to the starting term.",
+      "hypotheses": "The second conjunct has no extra premise. For its relation to the general conjunct, the source recurrence gives positive diagonal terms and every term divides itself.",
+      "nonvacuity": "For k = 3 and m = 1 the source terms give divisor two and shifted term a(5) = 56.",
+      "quantifiers": "The source's second sentence ranges over every nonnegative k and every natural m, both bound explicitly in the second conjunct.",
+      "scope_and_credit": "This is the stated particular consequence within OEIS Conjecture 1. Both the frozen target and the pinned result retain it explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19094523eb1896d6f2d00192c2382cabad5187eb974a43b197d32a942968d14f",
+  "repository": "lean4human/L4H-20261210-052229-82B4-KurkovA386381DivisorPropagation",
+  "reviewer_operation": "site-review-17RGWtbQr_i7vnpe-TEzXbbGNsKJAQRTUtVSX-Muyzg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source manuscript preserves the triangle range, initial value, both boundary columns, reflected interior update, and diagonal, as confirmed by the OEIS FORMULA and code listings. Its two claims reproduce the complete text of Conjecture 1, including the explicit particular case. The other conjectures in the same entry concern separate propositions.",
+  "source_digest": "6a204a4a6ffbe9314d802cec28648ec5089258d69bfcd8c3171e09b9bc3bf759",
+  "target_id": "proposition"
+}
