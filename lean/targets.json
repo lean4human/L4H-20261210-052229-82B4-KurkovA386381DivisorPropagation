@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-052229-82B4-KurkovA386381DivisorPropagation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,j)$ be the triangle A386363 with $0\\le j\\le n$. The initial value is $T(0,0)=1$. For $n\\ge 1$, the boundary values are $T(n,0)=0$ and $T(n,1)=T(n-1,n-1)$. For $2\\le j\\le n$, set\n$$\nT(n,j)=T(n,j-1)+(n-2)T(n-1,n-j).\n$$\nDefine $a(n)=T(n,n)$, the sequence A386381.\n\nIs it true that for all nonnegative integers $k,m$ and every positive integer $d$,\n$$\nd\\mid a(k)\\quad\\Longrightarrow\\quad d\\mid a(k+md)?\n$$\nIn particular, the conjecture states that $a(k)\\mid a(k+ma(k))$ for all nonnegative integers $k,m$.",
+          "title": "Kurkov’s Conjecture 1 on Divisor Propagation in OEIS A386381",
+          "value": "Once an index $k$ has $d\\mid a(k)$, divisibility persists throughout the progression $k,k+d,k+2d,\\ldots$. The stated particular case takes the step size to be $a(k)$."
+        },
+        "zh": {
+          "statement": "设 $T(n,j)$ 为三角阵 A386363 的第 $n$ 行第 $j$ 项，其中 $0\\le j\\le n$。边界值为 $T(0,0)=1$，且当 $n\\ge 1$ 时，$T(n,0)=0$，$T(n,1)=T(n-1,n-1)$。当 $2\\le j\\le n$ 时，令\n$$\nT(n,j)=T(n,j-1)+(n-2)T(n-1,n-j).\n$$\n定义 $a(n)=T(n,n)$，即数列 A386381。\n\n对任意非负整数 $k,m$ 和任意正整数 $d$，是否成立\n$$\nd\\mid a(k)\\quad\\Longrightarrow\\quad d\\mid a(k+md)?\n$$\n猜想给出的特例是，对于任意非负整数 $k,m$，均有 $a(k)\\mid a(k+ma(k))$。",
+          "title": "Kurkov 关于 OEIS A386381 整除性的猜想 1",
+          "value": "一旦 $d\\mid a(k)$，等差数列 $k,k+d,k+2d,\\ldots$ 上对应的项都能被 $d$ 整除。原文给出的特例以 $a(k)$ 为公差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A386381, revision #41 (3 December 2026), FORMULA, the paragraph headed “Conjecture 1,” including the sentence beginning “In particular.”",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov’s OEIS entry presents the divisor implication and its particular case as Conjecture 1. The pinned TrureTuring declaration proves both assertions for the A386381 diagonal.",
+        "revision": "256d153e19b532d985800e657a877fa3bc47b057",
+        "sha256": "6a204a4a6ffbe9314d802cec28648ec5089258d69bfcd8c3171e09b9bc3bf759"
+      },
+      "state": "preparing",
+      "target_digest": "d1e805e6f06b7d5621ad20c3d52045d26ea18736e67ecdfe9df19e658ce499fa"
+    }
+  }
 }
